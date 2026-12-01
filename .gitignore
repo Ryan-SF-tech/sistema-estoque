@@ -1,0 +1,28 @@
+# Variaveis de ambiente locais
+.env
+
+# Backend (Maven / Java)
+estoque/target/
+estoque/.mvn/wrapper/maven-wrapper.jar
+estoque/HELP.md
+
+# Frontend (Angular / Node)
+sistema-gestao-frontend/node_modules/
+sistema-gestao-frontend/dist/
+sistema-gestao-frontend/.angular/
+sistema-gestao-frontend/coverage/
+
+# IDEs
+.idea/
+*.iml
+.vscode/*
+!.vscode/extensions.json
+
+# Sistema operacional
+desktop.ini
+Thumbs.db
+.DS_Store
+
+# Logs
+*.log
+npm-debug.log*

@@ -1,0 +1,128 @@
+<header>
+  <h1>Gestão de Veículos</h1>
+  <p>Cadastre e consulte veículos dos clientes</p>
+</header>
+
+<section class="card-formulario">
+  <h2>{{ veiculoEmEdicaoId ? 'Editar Veículo' : 'Cadastrar Veículo' }}</h2>
+  <form #formVeiculo="ngForm" (ngSubmit)="salvarVeiculo()">
+    <div class="grid-campos">
+      <div class="campo-grupo">
+        <label>Cliente *</label>
+        <select [(ngModel)]="clienteSelecionadoId" name="cliente" required>
+          <option [ngValue]="null" disabled selected>Selecione um Cliente</option>
+          @for (c of clientes; track c.id) {
+            <option [value]="c.id">{{ c.nome }}</option>
+          }
+        </select>
+      </div>
+      <div class="campo-grupo">
+        <label>Placa *</label>
+        <input 
+          type="text" 
+          [(ngModel)]="veiculoForm.placa" 
+          name="placa" 
+          maxlength="8"
+          pattern="[A-Za-z0-9-]{7,8}"
+          oninput="this.value = this.value.toUpperCase().replace(/[^A-Z0-9-]/g, '')"
+          required 
+          placeholder="ABC-1234" 
+        />
+      </div>
+      <div class="campo-grupo">
+        <label>Marca *</label>
+        <input 
+          type="text" 
+          [(ngModel)]="veiculoForm.marca" 
+          name="marca" 
+          maxlength="50"
+          required 
+          placeholder="Ex: Chevrolet" 
+        />
+      </div>
+      <div class="campo-grupo">
+        <label>Modelo *</label>
+        <input 
+          type="text" 
+          [(ngModel)]="veiculoForm.modelo" 
+          name="modelo" 
+          maxlength="50"
+          required 
+          placeholder="Ex: Onix" 
+        />
+      </div>
+      <div class="campo-grupo">
+        <label>Ano *</label>
+        <input 
+          type="number" 
+          [(ngModel)]="veiculoForm.ano" 
+          name="ano" 
+          min="1900"
+          max="2027"
+          required 
+          placeholder="2022" 
+        />
+      </div>
+      <div class="campo-grupo">
+        <label>Cor</label>
+        <input 
+          type="text" 
+          [(ngModel)]="veiculoForm.cor" 
+          name="cor" 
+          maxlength="30"
+          placeholder="Ex: Preto" 
+        />
+      </div>
+      <div class="campo-grupo">
+        <label>Quilometragem</label>
+        <input 
+          type="number" 
+          [(ngModel)]="veiculoForm.quilometragem" 
+          name="quilometragem" 
+          min="0"
+          max="9999999"
+          placeholder="45000" 
+        />
+      </div>
+    </div>
+
+    <div class="acoes-form">
+      <button type="submit" class="btn-salvar" [disabled]="formVeiculo.invalid">
+        {{ veiculoEmEdicaoId ? 'Atualizar Veículo' : 'Salvar Veículo' }}
+      </button>
+
+      @if (veiculoEmEdicaoId) {
+        <button type="button" (click)="resetarFormulario()" class="btn-cancelar">
+          Cancelar Edição
+        </button>
+      }
+    </div>
+  </form>
+</section>
+
+<section class="card-lista">
+  <h2>Veículos Cadastrados</h2>
+  <ul>
+    @for (v of veiculos; track v.id) {
+      <li class="item-linha">
+        <div class="item-info">
+          <h3>{{ v.marca }} {{ v.modelo }} - {{ v.placa }}</h3>
+          <p>
+            Cliente: {{ v.cliente ? v.cliente.nome : 'N/A' }} | 
+            Cor: {{ v.cor }} | 
+            Ano: {{ v.ano }} | 
+            KM: {{ v.quilometragem }}
+          </p>
+        </div>
+        <div class="item-acoes">
+          <button (click)="prepararEdicao(v)" class="btn-edit">Editar</button>
+          <button (click)="deletarVeiculo(v.id)" class="btn-del">Excluir</button>
+        </div>
+      </li>
+    } @empty {
+      <p class="mensagem-vazia">
+        Nenhum veículo cadastrado.
+      </p>
+    }
+  </ul>
+</section>

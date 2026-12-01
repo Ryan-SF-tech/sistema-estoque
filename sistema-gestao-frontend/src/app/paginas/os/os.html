@@ -1,0 +1,150 @@
+<header>
+  <h1>Oficina - Ordens de Serviço</h1>
+  <p>Abertura e acompanhamento de OS</p>
+</header>
+
+<section class="card-formulario">
+  <h2>Nova Ordem de Serviço</h2>
+  <form #formOS="ngForm" (ngSubmit)="salvarOS()">
+    <div class="grid-campos">
+      <div class="campo-grupo">
+        <label>Cliente *</label>
+        <select [(ngModel)]="clienteId" name="clienteId" (change)="carregarVeiculosDoCliente()" required>
+          <option [ngValue]="null">Selecione um Cliente</option>
+          @for (c of clientes; track c.id) {
+            <option [ngValue]="c.id">{{ c.nome }}</option>
+          }
+        </select>
+      </div>
+
+      <div class="campo-grupo">
+        <label>Veículo *</label>
+        <select [(ngModel)]="veiculoId" name="veiculoId" required>
+          @if (!clienteId) {
+            <option [ngValue]="null">Selecione um cliente primeiro</option>
+          } @else {
+            <option [ngValue]="null">Selecione o Veículo</option>
+            @for (v of veiculos; track v.id) {
+              <option [ngValue]="v.id">{{ v.marca }} {{ v.modelo }} ({{ v.placa }})</option>
+            }
+          }
+        </select>
+      </div>
+
+      <div class="campo-grupo">
+        <label>Mecânico Responsável *</label>
+        <select [(ngModel)]="mecanicoId" name="mecanicoId" required>
+          <option [ngValue]="null">Selecione o Mecânico</option>
+          @for (m of mecanicos; track m.id) {
+            <option [ngValue]="m.id">{{ m.nome }} {{ m.especialidade ? '(' + m.especialidade + ')' : '' }}</option>
+          }
+        </select>
+      </div>
+
+      <div class="campo-grupo">
+        <label>Valor Mão de Obra (R$) *</label>
+        <input 
+          type="number" 
+          step="0.01" 
+          min="0" 
+          max="999999.99"
+          [(ngModel)]="valorMaoDeObra" 
+          name="valorMaoDeObra" 
+          placeholder="0,00" 
+          required 
+        />
+      </div>
+    </div>
+
+    <div class="campo-grupo mt-15">
+      <label>Defeito Relatado *</label>
+      <input 
+        type="text" 
+        [(ngModel)]="defeitoRelatado" 
+        name="defeitoRelatado" 
+        maxlength="1000"
+        placeholder="Descreva o problema" 
+        required 
+      />
+    </div>
+
+    <div class="campo-grupo mt-15">
+      <label>Laudo Técnico *</label>
+      <input 
+        type="text" 
+        [(ngModel)]="laudoTecnico" 
+        name="laudoTecnico" 
+        maxlength="1000"
+        placeholder="Diagnóstico inicial" 
+        required 
+      />
+    </div>
+
+    <div class="secao-pecas">
+      <h3>Adicionar Peças do Estoque (Opcional)</h3>
+      <div class="grid-campos">
+        <div class="campo-grupo">
+          <select [(ngModel)]="pecaSelecionadaId" name="pecaSelecionadaId">
+            <option [ngValue]="null">Selecione uma Peça</option>
+            @for (p of pecas; track p.id) {
+              <option [ngValue]="p.id">{{ p.nome }} - {{ p.preco | currency:'BRL':'symbol':'1.2-2' }}</option>
+            }
+          </select>
+        </div>
+        <div class="campo-grupo">
+          <input type="number" [(ngModel)]="qtdPeca" name="qtdPeca" min="1" max="9999" />
+        </div>
+      </div>
+      <button type="button" class="btn-inserir-peca" (click)="adicionarPecaCart()">
+        + Inserir Peça na OS
+      </button>
+    </div>
+
+    <ul class="lista-pecas">
+      @for (item of pecasSelecionadas; track $index) {
+        <li class="item-linha">
+          <span>{{ item.nome ? item.nome : 'Peça ID: ' + item.pecaId }} - Qtd: {{ item.quantidade }}</span>
+          <button class="btn-del" type="button" (click)="removerPecaCart($index)">X</button>
+        </li>
+      }
+    </ul>
+
+    <div class="acoes-form">
+      <button type="submit" class="btn-salvar" [disabled]="formOS.invalid">Abrir OS (Orçamento)</button>
+    </div>
+  </form>
+</section>
+
+<section class="card-lista">
+  <h2>Ordens de Serviço</h2>
+  <ul>
+    @for (os of ordensServico; track os.id) {
+      <li class="item-linha card-os-item" [id]="'os-card-' + os.id">
+        <div class="item-info">
+          <h3>OS #{{ os.id }} - {{ os.veiculo.marca }} {{ os.veiculo.modelo }} ({{ os.veiculo.placa }})</h3>
+          <p>Status: <strong>{{ rotuloStatus(os.status) }}</strong> | Total: {{ os.valorTotal | currency:'BRL':'symbol':'1.2-2' }}</p>
+          <p class="defeito-info">Defeito: {{ os.defeitoRelatado }}</p>
+        </div>
+        <div class="item-acoes no-print">
+          @if (os.status === 'ORCAMENTO') {
+            <button class="btn-concluir" (click)="alterarStatus(os.id, 'EM_ANDAMENTO')">Aprovar / Iniciar</button>
+          }
+          @if (os.status === 'ORCAMENTO' || os.status === 'EM_ANDAMENTO') {
+            <button class="btn-concluir" (click)="concluirOS(os.id)">Concluir (Dar Baixa)</button>
+            <button class="btn-del" (click)="alterarStatus(os.id, 'CANCELADO')">Cancelar</button>
+          } @else if (os.status === 'CONCLUIDO') {
+            <span class="preco-tag">CONCLUÍDA</span>
+          } @else {
+            <span class="preco-tag">CANCELADA</span>
+          }
+          <button class="btn-imprimir" (click)="imprimirOS(os)">Imprimir / PDF</button>
+          <button class="btn-del" (click)="deletarOS(os.id)">Excluir</button>
+        </div>
+      </li>
+    } @empty {
+      <p class="mensagem-vazia">
+        Nenhuma Ordem de Serviço cadastrada.
+      </p>
+    }
+  </ul>
+</section>

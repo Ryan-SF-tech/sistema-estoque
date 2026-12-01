@@ -1,0 +1,40 @@
+<div class="corpo-login">
+  <div class="card-login" (keydown.enter)="autenticar()">
+    <div class="faixa-industrial"></div>
+
+    <div class="cabecalho-login">
+      <div class="emblema-forja">
+        <img src="ferreiro.jpg" alt="Emblema Oficina" class="logo-ferreiro" />
+      </div>
+      <h1>ARMAZÉM</h1>
+      <p class="subtitulo-login">SISTEMA DE GESTÃO & OFICINA</p>
+    </div>
+
+    <div class="divisor-metalico"></div>
+
+    <div class="campo-grupo">
+      <label>Nome de Usuário</label>
+      <input 
+        type="text" 
+        [(ngModel)]="usuarioDigitado" 
+        maxlength="50"
+        oninput="this.value = this.value.replace(/[^a-zA-Z0-9._-]/g, '')"
+        placeholder="Digite seu usuário" 
+      />
+    </div>
+
+    <div class="campo-grupo">
+      <label>Senha</label>
+      <input 
+        type="password" 
+        [(ngModel)]="senhaDigitada" 
+        maxlength="60"
+        placeholder="Digite sua senha" 
+      />
+    </div>
+
+    <button type="button" (click)="autenticar()" class="btn-entrar">
+      Entrar no Sistema
+    </button>
+  </div>
+</div>

@@ -1,0 +1,92 @@
+:host {
+  display: block;
+  width: 100%;
+}
+
+.campo-grupo.mt-15 {
+  margin-top: 15px;
+}
+
+.secao-pecas {
+  margin-top: 25px;
+  padding-top: 20px;
+  border-top: 1px dashed rgba(255, 255, 255, 0.15);
+}
+
+.secao-pecas h3 {
+  color: var(--accent);
+  font-size: 0.95rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 15px;
+}
+
+.lista-pecas {
+  margin-top: 15px;
+}
+
+.card-os-item {
+  padding: 18px;
+}
+
+.item-info .defeito-info {
+  margin-top: 6px;
+  color: var(--primary);
+  font-size: 0.85rem;
+}
+
+.btn-inserir-peca {
+  margin-top: 12px;
+  padding: 8px 16px;
+  background-color: transparent;
+  color: var(--accent);
+  border: 1px solid var(--accent);
+  border-radius: 0px;
+  font-weight: bold;
+  text-transform: uppercase;
+  font-size: 0.8rem;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.btn-inserir-peca:hover {
+  background-color: var(--accent);
+  color: #ffffff;
+}
+
+.btn-concluir {
+  padding: 6px 12px;
+  background-color: transparent;
+  color: var(--success);
+  border: 1px solid var(--success);
+  border-radius: 0px;
+  font-weight: bold;
+  text-transform: uppercase;
+  font-size: 0.8rem;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.btn-concluir:hover {
+  background-color: var(--success);
+  color: #ffffff;
+  box-shadow: 0 0 8px rgba(22, 163, 74, 0.4);
+}
+
+.btn-imprimir {
+  padding: 6px 12px;
+  background-color: transparent;
+  color: var(--primary);
+  border: 1px solid var(--primary);
+  border-radius: 0px;
+  font-weight: bold;
+  text-transform: uppercase;
+  font-size: 0.8rem;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.btn-imprimir:hover {
+  background-color: var(--primary);
+  color: #000000;
+}

@@ -1,0 +1,124 @@
+<header>
+  <h1>Registrar Nova Venda</h1>
+  <p>Adicione itens ao carrinho para faturamento imediato com baixa no estoque.</p>
+</header>
+
+<section class="card-formulario">
+  <h2>Passo 1: Identificar Comprador</h2>
+  <div class="campo-grupo cliente-grupo">
+    <label>Selecione o Cliente</label>
+    <select [(ngModel)]="clienteSelecionadoId">
+      <option [ngValue]="null" disabled selected>-- Selecione o Comprador --</option>
+      @for (cl of clientes; track cl.id) {
+        <option [value]="cl.id">{{ cl.nome }}</option>
+      }
+    </select>
+  </div>
+</section>
+
+<section class="card-formulario">
+  <h2>Passo 2: Adicionar Itens</h2>
+  <div class="grid-campos">
+    <div class="campo-grupo">
+      <label>Peça / Produto</label>
+      <select [(ngModel)]="pecaSelecionadaId" (change)="atualizarPrecoSugerido()">
+        <option [ngValue]="null" disabled selected>-- Selecione a Peça do Inventário --</option>
+        @for (p of bancoPecas; track p.id) {
+          <option [value]="p.id">{{ p.nome }} ({{ p.marca }}) - Restam: {{ p.quantidade }} un</option>
+        }
+      </select>
+    </div>
+    <div class="campo-grupo">
+      <label>Preço Unitário (R$)</label>
+      <input 
+        type="number" 
+        step="0.01" 
+        [value]="precoVenda" 
+        readonly 
+        class="input-readonly" 
+      />
+    </div>
+    <div class="campo-grupo">
+      <label>Quantidade Desejada</label>
+      <input type="number" [(ngModel)]="qtdVenda" min="1" max="9999" />
+    </div>
+  </div>
+  <button (click)="adicionarAoCarrinho()" class="btn-salvar">Inserir Item no Carrinho</button>
+</section>
+
+<section class="card-formulario">
+  <h2>Passo 3: Itens no Carrinho e Pagamento</h2>
+  <table class="tabela-carrinho">
+    <thead>
+      <tr>
+        <th>Peça</th>
+        <th>Qtd</th>
+        <th>Valor Unitário</th>
+        <th>Subtotal</th>
+        <th>Ações</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (item of carrinho; track item.pecaId; let i = $index) {
+        <tr>
+          <td>{{ item.nome }}</td>
+          <td>{{ item.quantidade }}</td>
+          <td>{{ item.precoUnitario | currency:'BRL':'symbol':'1.2-2' }}</td>
+          <td><strong>{{ (item.quantidade * item.precoUnitario) | currency:'BRL':'symbol':'1.2-2' }}</strong></td>
+          <td>
+            <button class="btn-del" (click)="removerDoCarrinho(i)">Remover</button>
+          </td>
+        </tr>
+      } @empty {
+        <tr>
+          <td colspan="5" class="mensagem-vazia">
+            Seu carrinho está vazio.
+          </td>
+        </tr>
+      }
+    </tbody>
+  </table>
+
+  <div class="resumo-total">
+    Total Geral: 
+    <span class="total-valor">
+      {{ totalGeral | currency:'BRL':'symbol':'1.2-2' }}
+    </span>
+  </div>
+
+  <div class="container-pagamento">
+    <div class="campo-grupo campo-pagamento">
+      <label>Forma de Pagamento</label>
+      <select [(ngModel)]="formaPagamento" (change)="verificarFormaPagamento()">
+        <option value="DINHEIRO">Dinheiro (À Vista)</option>
+        <option value="PIX">PIX</option>
+        <option value="CARTAO_DEBITO">Cartão de Débito</option>
+        <option value="CARTAO_CREDITO">Cartão de Crédito</option>
+      </select>
+    </div>
+
+    @if (formaPagamento === 'CARTAO_CREDITO') {
+      <div class="campo-grupo campo-parcelas">
+        <label>Parcelas</label>
+        <select [(ngModel)]="parcelas">
+          <option [value]="1">1x (Sem Juros)</option>
+          <option [value]="2">2x</option>
+          <option [value]="3">3x</option>
+          <option [value]="4">4x</option>
+          <option [value]="5">5x</option>
+          <option [value]="6">6x</option>
+          <option [value]="7">7x</option>
+          <option [value]="8">8x</option>
+          <option [value]="9">9x</option>
+          <option [value]="10">10x</option>
+          <option [value]="11">11x</option>
+          <option [value]="12">12x</option>
+        </select>
+      </div>
+    }
+  </div>
+
+  <div class="acoes-finalizar">
+    <button (click)="finalizarVenda()" class="btn-sucesso">Finalizar e Emitir Baixa</button>
+  </div>
+</section>

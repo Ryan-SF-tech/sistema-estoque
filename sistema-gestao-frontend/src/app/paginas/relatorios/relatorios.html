@@ -1,0 +1,98 @@
+<header class="header-area">
+  <div>
+    <h1 class="page-title">Relatórios Gerenciais</h1>
+    <p class="page-subtitle">Análise de faturamento, desempenho de saída e criticidade de estoque.</p>
+  </div>
+  <button (click)="imprimir()" class="btn-print">🖨️ Imprimir / Salvar PDF</button>
+</header>
+
+<section class="card-filtros">
+  <div class="filter-group">
+    <label>Data Início:</label>
+    <input type="date" [(ngModel)]="dataInicio" />
+  </div>
+  <div class="filter-group">
+    <label>Data Fim:</label>
+    <input type="date" [(ngModel)]="dataFim" />
+  </div>
+  <button (click)="processarDadosGerenciais()" class="btn-filtrar">Filtrar Período</button>
+</section>
+
+<section class="grid-cards">
+  <div class="card-indicador">
+    <p>Faturamento no Período</p>
+    <h2 class="val-faturamento">{{ faturamentoTotal | currency:'BRL':'symbol':'1.2-2' }}</h2>
+  </div>
+  <div class="card-indicador">
+    <p>Total de Vendas</p>
+    <h2>{{ totalVendas }}</h2>
+  </div>
+  <div class="card-indicador">
+    <p>Itens Vendidos</p>
+    <h2>{{ totalItensVendidos }}</h2>
+  </div>
+  <div class="card-indicador">
+    <p>Ticket Médio</p>
+    <h2 class="val-ticket">{{ ticketMedio | currency:'BRL':'symbol':'1.2-2' }}</h2>
+  </div>
+</section>
+
+<section class="card-formulario">
+  <h2 class="section-title">🚨 Alerta de Estoque Baixo (Global)</h2>
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Peça</th>
+        <th>Marca</th>
+        <th>Qtd Restante</th>
+        <th>Fornecedor</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (p of pecasCriticas; track p.id) {
+        <tr>
+          <td>#{{ p.id }}</td>
+          <td><strong>{{ p.nome }}</strong></td>
+          <td>{{ p.marca }}</td>
+          <td><span class="alerta-critico">{{ p.quantidade }} un</span></td>
+          <td>{{ p.fornecedor?.nome || 'Não informado' }}</td>
+        </tr>
+      } @empty {
+        <tr>
+          <td colspan="5" class="empty-msg">
+            Estoque saudável. Nenhuma peça abaixo de 5 un.
+          </td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</section>
+
+<section class="card-formulario">
+  <h2 class="section-title">🏆 Ranking de Peças Mais Vendidas no Período</h2>
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th>Posição</th>
+        <th>Nome do Produto / Peça</th>
+        <th>Quantidade Total Vendida</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (item of rankingMaisVendidos; track item.nome; let idx = $index) {
+        <tr>
+          <td><strong>{{ idx + 1 }}º</strong></td>
+          <td>{{ item.nome }}</td>
+          <td><strong class="val-ranking">{{ item.quantidade }} unidades</strong></td>
+        </tr>
+      } @empty {
+        <tr>
+          <td colspan="3" class="empty-msg">
+            Nenhuma venda no período selecionado.
+          </td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</section>

@@ -1,0 +1,163 @@
+:host {
+  display: block;
+  width: 100%;
+  height: 100vh;
+}
+
+/* Fundo com textura de chapa metálica industrial + brilho quente de forja */
+.corpo-login {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100vw;
+  height: 100vh;
+  padding: 20px;
+  background-color: #0b0c0e;
+  background-image:
+    radial-gradient(circle at 50% 45%, rgba(234, 88, 12, 0.14) 0%, rgba(11, 12, 14, 0.92) 65%),
+    linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+    radial-gradient(rgba(234, 88, 12, 0.08) 1px, transparent 1px);
+  background-size: 100% 100%, 28px 28px, 28px 28px, 14px 14px;
+  background-position: 0 0, 0 0, 0 0, 7px 7px;
+}
+
+/* Card principal estilo placa de aço */
+.card-login {
+  width: 100%;
+  max-width: 420px;
+  padding: 38px 35px 35px 35px;
+  background-color: rgba(25, 27, 33, 0.96);
+  border: 1px solid rgba(234, 88, 12, 0.3);
+  border-radius: 0px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  position: relative;
+  box-shadow:
+    0 20px 50px rgba(0, 0, 0, 0.85),
+    inset 0 0 25px rgba(0, 0, 0, 0.65);
+}
+
+/* Cantoneiras metálicas nos cantos inferiores */
+.card-login::before,
+.card-login::after {
+  content: '';
+  position: absolute;
+  bottom: -1px;
+  width: 18px;
+  height: 18px;
+  border-bottom: 2px solid var(--primary);
+}
+
+.card-login::before {
+  left: -1px;
+  border-left: 2px solid var(--primary);
+}
+
+.card-login::after {
+  right: -1px;
+  border-right: 2px solid var(--primary);
+}
+
+/* Faixa de sinalização industrial no topo do card */
+.faixa-industrial {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 5px;
+  background: repeating-linear-gradient(
+    -45deg,
+    var(--primary),
+    var(--primary) 10px,
+    #111215 10px,
+    #111215 20px
+  );
+}
+
+/* Cabeçalho com o emblema do ferreiro */
+.cabecalho-login {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.emblema-forja {
+  width: 92px;
+  height: 92px;
+  margin-bottom: 14px;
+  background-color: #111215;
+  border: 1px solid rgba(234, 88, 12, 0.45);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  box-shadow:
+    0 0 20px rgba(234, 88, 12, 0.18),
+    inset 0 0 12px rgba(0, 0, 0, 0.8);
+}
+
+/* Isola a silhueta escura do ferreiro e elimina o fundo quadriculado */
+.logo-ferreiro {
+  width: 74px;
+  height: 74px;
+  object-fit: contain;
+  filter: invert(1) contrast(450%) sepia(100%) saturate(400%) hue-rotate(345deg);
+  mix-blend-mode: screen;
+}
+
+.cabecalho-login h1 {
+  margin: 0;
+  color: #ffffff;
+  font-size: 1.8rem;
+  font-weight: 900;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  text-shadow: 0 0 10px rgba(234, 88, 12, 0.45);
+}
+
+.subtitulo-login {
+  margin: 4px 0 0 0;
+  color: var(--primary);
+  font-size: 0.75rem;
+  font-weight: bold;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+
+.divisor-metalico {
+  width: 100%;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(234, 88, 12, 0.4),
+    transparent
+  );
+  margin: 2px 0;
+}
+
+/* Botão de acesso */
+.btn-entrar {
+  margin-top: 8px;
+  width: 100%;
+  padding: 13px;
+  background-color: rgba(234, 88, 12, 0.1);
+  color: var(--primary);
+  border: 1px solid var(--primary);
+  border-radius: 0px;
+  font-weight: bold;
+  font-size: 0.95rem;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-entrar:hover {
+  background-color: var(--primary);
+  color: #000000;
+  box-shadow: 0 0 16px rgba(234, 88, 12, 0.5);
+}

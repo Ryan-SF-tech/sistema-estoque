@@ -1,0 +1,90 @@
+:host {
+  display: block;
+  width: 260px;
+  min-width: 260px;
+  flex-shrink: 0;
+  height: 100vh;
+}
+
+.sidebar-container {
+  width: 100%;
+  height: 100%;
+  background-color: var(--bg-aside);
+  border-right: 2px solid rgba(234, 88, 12, 0.25);
+  padding: 25px 20px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.logo-area {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 35px;
+  font-size: 1.4rem;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: #ffffff;
+  text-shadow: 0 0 8px rgba(234, 88, 12, 0.5);
+}
+
+.nav-links {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.nav-links a {
+  color: var(--text-muted);
+  text-decoration: none;
+  padding: 12px 16px;
+  border-left: 3px solid transparent;
+  font-weight: bold;
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  transition: all 0.2s ease;
+}
+
+.nav-links a:hover {
+  color: var(--primary);
+  background-color: rgba(234, 88, 12, 0.08);
+  border-left-color: rgba(234, 88, 12, 0.5);
+}
+
+.nav-links a.ativo {
+  background-color: rgba(234, 88, 12, 0.15);
+  color: #ffffff;
+  border-left: 3px solid var(--primary);
+  text-shadow: 0 0 6px rgba(234, 88, 12, 0.4);
+}
+
+.btn-sair {
+  margin-top: 20px;
+  width: 100%;
+  padding: 12px;
+  background-color: transparent;
+  color: var(--danger);
+  border: 1px solid var(--danger);
+  border-radius: 0px;
+  font-weight: bold;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.btn-sair:hover {
+  background-color: var(--danger);
+  color: #ffffff;
+  box-shadow: 0 0 10px rgba(220, 38, 38, 0.4);
+}
+
+/* Garante que o componente da barra lateral desapareça na impressão */
+@media print {
+  :host,
+  .sidebar-container {
+    display: none !important;
+  }
+}

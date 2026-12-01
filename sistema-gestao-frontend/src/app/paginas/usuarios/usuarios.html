@@ -1,0 +1,60 @@
+<header>
+  <h1>Controle de Operadores</h1>
+  <p>Cadastre novos usuários e defina os níveis de acesso ao painel.</p>
+</header>
+
+<section class="card-formulario">
+  <h2>Cadastrar Novo Operador</h2>
+  <div class="grid-campos">
+    <div class="campo-grupo">
+      <label>Nome de Usuário</label>
+      <input 
+        type="text" 
+        [(ngModel)]="usuarioForm.username" 
+        maxlength="50"
+        oninput="this.value = this.value.replace(/[^a-zA-Z0-9._-]/g, '')"
+        placeholder="Ex: gerente.estoque" 
+      />
+    </div>
+    <div class="campo-grupo">
+      <label>Senha Provisória</label>
+      <input 
+        type="password" 
+        [(ngModel)]="usuarioForm.senha" 
+        maxlength="60"
+        placeholder="Digite a senha" 
+      />
+    </div>
+    <div class="campo-grupo">
+      <label>Nível de Acesso</label>
+      <select [(ngModel)]="usuarioForm.perfil">
+        <option value="USER">USER (Apenas visualiza e edita peças)</option>
+        <option value="ADMIN">ADMIN (Acesso total ao sistema)</option>
+      </select>
+    </div>
+  </div>
+  <button (click)="salvarUsuario()" class="btn-salvar">Salvar Operador</button>
+</section>
+
+<section class="card-lista">
+  <h2>Lista de Operadores Cadastrados</h2>
+  <ul>
+    @for (u of usuarios; track u.id) {
+      <li class="item-linha">
+        <div class="item-info">
+          <h3>{{ u.username }}</h3>
+          <p>
+            Nível de Acesso: <span class="nivel-perfil">{{ u.perfil }}</span>
+          </p>
+        </div>
+        <div class="item-acoes">
+          <button class="btn-del" (click)="deletarUsuario(u.id)">Excluir</button>
+        </div>
+      </li>
+    } @empty {
+      <p class="mensagem-vazia">
+        Nenhum operador cadastrado.
+      </p>
+    }
+  </ul>
+</section>

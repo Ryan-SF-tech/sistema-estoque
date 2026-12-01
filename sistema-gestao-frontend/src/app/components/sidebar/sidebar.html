@@ -1,0 +1,26 @@
+<aside class="sidebar-container">
+  <div>
+    <div class="logo-area">
+      <span>Armazém</span>
+    </div>
+    
+    <nav class="nav-links">
+      <a routerLink="/pecas" routerLinkActive="ativo">Peças</a>
+      <a routerLink="/vendas" routerLinkActive="ativo">Balcão de Vendas</a>
+      <a routerLink="/clientes" routerLinkActive="ativo">Clientes</a>
+      <a routerLink="/relatorios" routerLinkActive="ativo">Relatórios</a>
+      <a routerLink="/os" routerLinkActive="ativo">OS</a>
+      <a routerLink="/veiculos" routerLinkActive="ativo">Veículos</a>
+
+      @if (perfilLogado === 'ADMIN') {
+        <a routerLink="/categorias" routerLinkActive="ativo">Categorias</a>
+        <a routerLink="/fornecedores" routerLinkActive="ativo">Fornecedores</a>
+        <a routerLink="/mecanicos" routerLinkActive="ativo">Mecânicos</a>
+        <a routerLink="/usuarios" routerLinkActive="ativo">Operadores</a>
+        
+      }
+    </nav>
+  </div>
+
+  <button (click)="sair()" class="btn-sair">Sair</button>
+</aside>

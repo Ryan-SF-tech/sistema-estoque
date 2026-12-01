@@ -1,0 +1,45 @@
+<header>
+  <h1>Categorias de Peças</h1>
+  <p>Cadastre e organize as categorias do sistema.</p>
+</header>
+
+<section class="card-formulario">
+  <h2>Adicionar / Editar Categoria</h2>
+  <div class="grid-campos">
+    <div class="campo-grupo">
+      <label>Nome da Categoria</label>
+      <input 
+        type="text" 
+        [(ngModel)]="categoriaForm.nome" 
+        maxlength="60"
+        placeholder="Ex: Motor, Suspensao" 
+      />
+    </div>
+  </div>
+  <button (click)="salvar()" class="btn-salvar">Salvar Categoria</button>
+</section>
+
+<section class="card-lista">
+  <h2>Lista de Categorias</h2>
+  <ul>
+    @for (c of categorias; track c.id) {
+      <li class="item-linha">
+        <div class="item-info">
+          <h3>{{ c.nome }}</h3>
+          <p>ID da Categoria: #{{ c.id }}</p>
+        </div>
+
+        @if (perfilLogado === 'ADMIN') {
+          <div class="item-acoes">
+            <button class="btn-edit" (click)="prepararEdicao(c)">Editar</button>
+            <button class="btn-del" (click)="deletar(c.id)">Excluir</button>
+          </div>
+        }
+      </li>
+    } @empty {
+      <p class="mensagem-vazia">
+        Nenhuma categoria cadastrada.
+      </p>
+    }
+  </ul>
+</section>

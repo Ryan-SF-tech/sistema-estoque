@@ -1,0 +1,74 @@
+:host {
+  display: block;
+  width: 100%;
+}
+
+.cliente-grupo {
+  max-width: 450px;
+  margin-bottom: 15px;
+}
+
+.input-readonly {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.tabela-carrinho {
+  width: 100%;
+  border-collapse: collapse;
+  color: var(--text-main);
+  margin-bottom: 20px;
+}
+
+.tabela-carrinho th {
+  padding: 12px 10px;
+  border-bottom: 2px solid rgba(234, 88, 12, 0.35);
+  color: var(--primary);
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  text-align: left;
+}
+
+.tabela-carrinho td {
+  padding: 12px 10px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.tabela-carrinho tbody tr:hover {
+  background-color: var(--bg-main);
+}
+
+.resumo-total {
+  margin-top: 20px;
+  padding-top: 15px;
+  border-top: 1px dashed rgba(255, 255, 255, 0.15);
+  text-align: right;
+  font-size: 1.3rem;
+  font-weight: bold;
+  text-transform: uppercase;
+}
+
+.total-valor {
+  color: var(--success);
+}
+
+.container-pagamento {
+  display: flex;
+  gap: 20px;
+  margin-top: 20px;
+  justify-content: flex-end;
+}
+
+.campo-pagamento {
+  width: 250px;
+}
+
+.campo-parcelas {
+  width: 150px;
+}
+
+.acoes-finalizar {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 20px;
+}

@@ -1,0 +1,35 @@
+### Exemplos de requisicoes da API (IntelliJ HTTP Client / extensao REST Client do VS Code)
+
+### 1. Login - copie o "token" da resposta e cole na variavel abaixo
+POST http://localhost:8080/usuarios/login
+Content-Type: application/json
+
+{
+  "username": "admin",
+  "senha": "123456"
+}
+
+###
+@token = COLE_O_TOKEN_AQUI
+
+### 2. Listar pecas
+GET http://localhost:8080/pecas
+Authorization: Bearer {{token}}
+
+### 3. Cadastrar peca (categoriaId e fornecedorId precisam existir)
+POST http://localhost:8080/pecas
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "nome": "Filtro de Oleo",
+  "marca": "Tecfil",
+  "preco": 39.90,
+  "quantidade": 20,
+  "categoriaId": 1,
+  "fornecedorId": 1
+}
+
+### 4. Relatorio de pecas com estoque baixo (< 5 unidades)
+GET http://localhost:8080/pecas/relatorios/estoque-baixo
+Authorization: Bearer {{token}}

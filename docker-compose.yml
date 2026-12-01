@@ -1,0 +1,41 @@
+services:
+  db:
+    image: postgres:15-alpine
+    container_name: gestao_postgres
+    restart: always
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-estoque_db}
+      POSTGRES_USER: ${POSTGRES_USER:-postgres}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-root}
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+  backend:
+    build:
+      context: ./estoque
+      dockerfile: Dockerfile
+    container_name: gestao_backend
+    restart: always
+    ports:
+      - "8080:8080"
+    environment:
+      DB_URL: jdbc:postgresql://db:5432/${POSTGRES_DB:-estoque_db}
+      DB_USERNAME: ${POSTGRES_USER:-postgres}
+      DB_PASSWORD: ${POSTGRES_PASSWORD:-root}
+      JWT_SECRET: ${JWT_SECRET:-chave-de-desenvolvimento-troque-em-producao-123456}
+      SPRING_PROFILES_ACTIVE: docker
+    depends_on:
+      - db
+
+  frontend:
+    build: ./sistema-gestao-frontend
+    container_name: gestao_frontend
+    ports:
+      - "4200:80"
+    depends_on:
+      - backend
+
+volumes:
+  pgdata:

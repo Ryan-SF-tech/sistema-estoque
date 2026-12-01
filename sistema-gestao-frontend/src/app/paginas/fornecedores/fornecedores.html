@@ -1,0 +1,67 @@
+<header>
+  <h1>Fornecedores</h1>
+  <p>Gerencie as empresas parceiras fornecedoras de peças.</p>
+</header>
+
+<section class="card-formulario">
+  <h2>Adicionar / Editar Fornecedor</h2>
+  
+  <div class="grid-campos">
+    <div class="campo-grupo">
+      <label>Nome do Fornecedor</label>
+      <input 
+        type="text" 
+        [(ngModel)]="fornecedorForm.nome" 
+        maxlength="100"
+        placeholder="Ex: Distribuidora Bosch" 
+      />
+    </div>
+
+    <div class="campo-grupo">
+      <label>Telefone</label>
+      <input 
+        type="tel" 
+        [(ngModel)]="fornecedorForm.telefone" 
+        maxlength="15"
+        oninput="this.value = this.value.replace(/[^0-9()+\s-]/g, '')"
+        placeholder="Ex: (11) 99999-9999" 
+      />
+    </div>
+
+    <div class="campo-grupo">
+      <label>E-mail</label>
+      <input 
+        type="email" 
+        [(ngModel)]="fornecedorForm.email" 
+        maxlength="100"
+        oninput="this.value = this.value.replace(/\s/g, '')"
+        placeholder="Ex: contato@fornecedor.com" 
+      />
+    </div>
+  </div>
+  
+  <button (click)="salvar()" class="btn-salvar">Salvar Fornecedor</button>
+</section>
+
+<section class="card-lista">
+  <h2>Lista de Fornecedores</h2>
+  <ul>
+    @for (f of fornecedores; track f.id) {
+      <li class="item-linha">
+        <div class="item-info">
+          <h3>{{ f.nome }}</h3>
+          <p>Telefone: {{ f.telefone || 'Não informado' }} | Email: {{ f.email || 'Não informado' }}</p>
+        </div>
+
+        @if (perfilLogado === 'ADMIN') {
+          <div class="item-acoes">
+            <button class="btn-edit" (click)="prepararEdicao(f)">Editar</button>
+            <button class="btn-del" (click)="deletar(f.id)">Excluir</button>
+          </div>
+        }
+      </li>
+    } @empty {
+      <p style="color: var(--text-muted); font-style: italic;">Nenhum fornecedor cadastrado.</p>
+    }
+  </ul>
+</section>

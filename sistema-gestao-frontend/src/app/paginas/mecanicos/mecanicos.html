@@ -1,0 +1,79 @@
+<header>
+  <h1>Gestão de Mecânicos</h1>
+  <p>Cadastre e gerencie a equipe técnica da oficina</p>
+</header>
+
+<section class="card-formulario">
+  <h2>{{ mecanicoEmEdicaoId ? 'Editar Mecânico' : 'Cadastrar Mecânico' }}</h2>
+  <form (ngSubmit)="salvarMecanico()">
+    <div class="grid-campos">
+      <div class="campo-grupo">
+        <label>Nome Completo</label>
+        <input 
+          type="text" 
+          [(ngModel)]="mecanicoForm.nome" 
+          name="nome" 
+          maxlength="100"
+          required 
+          placeholder="Ex: Carlos Silva" 
+        />
+      </div>
+      <div class="campo-grupo">
+        <label>Especialidade</label>
+        <input 
+          type="text" 
+          [(ngModel)]="mecanicoForm.especialidade" 
+          name="especialidade" 
+          maxlength="80"
+          placeholder="Ex: Motor / Suspensão" 
+        />
+      </div>
+      <div class="campo-grupo">
+        <label>Telefone</label>
+        <input 
+          type="tel" 
+          [(ngModel)]="mecanicoForm.telefone" 
+          name="telefone" 
+          maxlength="15"
+          oninput="this.value = this.value.replace(/[^0-9()+\s-]/g, '')"
+          placeholder="(00) 00000-0000" 
+        />
+      </div>
+    </div>
+
+    <div class="acoes-form">
+      <button type="submit" class="btn-salvar">
+        {{ mecanicoEmEdicaoId ? 'Atualizar Mecânico' : 'Salvar Mecânico' }}
+      </button>
+      @if (mecanicoEmEdicaoId) {
+        <button type="button" (click)="resetarFormulario()" class="btn-cancelar">
+          Cancelar Edição
+        </button>
+      }
+    </div>
+  </form>
+</section>
+
+<section class="card-lista">
+  <h2>Mecânicos Cadastrados</h2>
+  <ul>
+    @for (m of mecanicos; track m.id) {
+      <li class="item-linha">
+        <div class="item-info">
+          <h3>{{ m.nome }}</h3>
+          <p>
+            Especialidade: {{ m.especialidade || 'N/A' }} | Telefone: {{ m.telefone || 'N/A' }}
+          </p>
+        </div>
+        <div class="item-acoes">
+          <button (click)="prepararEdicao(m)" class="btn-edit">Editar</button>
+          <button (click)="deletarMecanico(m.id)" class="btn-del">Excluir</button>
+        </div>
+      </li>
+    } @empty {
+      <p class="mensagem-vazia">
+        Nenhum mecânico cadastrado.
+      </p>
+    }
+  </ul>
+</section>

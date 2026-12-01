@@ -1,0 +1,138 @@
+:host {
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+  width: 100%;
+}
+
+header h1 {
+  color: #00f0ff;
+  margin: 0 0 5px 0;
+}
+
+header p {
+  color: #94a3b8;
+  margin: 0;
+}
+
+.card-formulario,
+.card-lista {
+  padding: 20px;
+  background-color: #0d131d;
+  border-radius: 8px;
+}
+
+.card-formulario h2,
+.card-lista h2 {
+  color: #fff;
+  margin-top: 0;
+}
+
+.grid-campos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.campo-grupo label {
+  display: block;
+  margin-bottom: 5px;
+  color: #e2e8f0;
+}
+
+.campo-grupo input {
+  width: 100%;
+  padding: 8px;
+  background: #1a2332;
+  border: 1px solid #2d3748;
+  color: #fff;
+  border-radius: 4px;
+  box-sizing: border-box;
+}
+
+.campo-grupo input:focus {
+  outline: none;
+  border-color: #00f0ff;
+}
+
+.acoes-form {
+  display: flex;
+  gap: 10px;
+}
+
+.btn-salvar {
+  padding: 10px 25px;
+  background: #00f0ff;
+  color: #000;
+  font-weight: bold;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.btn-cancelar {
+  padding: 10px 20px;
+  background: #64748b;
+  color: #fff;
+  font-weight: bold;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.card-lista ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.item-linha {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px;
+  border-bottom: 1px solid #1a2332;
+}
+
+.item-info h3 {
+  margin: 0 0 5px 0;
+  color: #fff;
+}
+
+.item-info p {
+  margin: 0;
+  color: #94a3b8;
+}
+
+.item-acoes {
+  display: flex;
+  gap: 8px;
+}
+
+.btn-edit {
+  padding: 6px 12px;
+  background: #00f0ff;
+  color: #000;
+  font-weight: bold;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.btn-del {
+  padding: 6px 12px;
+  background: #ef4444;
+  color: #fff;
+  font-weight: bold;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.mensagem-vazia {
+  color: #6b7280;
+  font-style: italic;
+  padding: 15px;
+  margin: 0;
+}

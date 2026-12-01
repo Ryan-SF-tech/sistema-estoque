@@ -1,0 +1,115 @@
+<header>
+  <h1>Estoque de Peças</h1>
+  <p>Cadastre e gerencie os itens do seu inventário.</p>
+</header>
+
+<!-- PESQUISA -->
+<section class="card-busca">
+  <div class="campo-grupo">
+    <label class="label-busca">🔎 Consultar Estoque (Pesquisar por Nome)</label>
+    <input 
+      type="text" 
+      [(ngModel)]="termoBusca" 
+      maxlength="100"
+      placeholder="Digite o nome da peça para filtrar na lista..." 
+      class="input-busca"
+    />
+  </div>
+</section>
+
+<!-- FORMULÁRIO -->
+<section class="card-formulario">
+  <h2>Adicionar / Editar Peça</h2>
+
+  <div class="grid-campos">
+    <div class="campo-grupo">
+      <label>Nome da peça</label>
+      <input 
+        type="text" 
+        [(ngModel)]="pecaForm.nome" 
+        maxlength="100"
+        placeholder="Ex: Pastilha de Freio" 
+      />
+    </div>
+
+    <div class="campo-grupo">
+      <label>Marca</label>
+      <input 
+        type="text" 
+        [(ngModel)]="pecaForm.marca" 
+        maxlength="50"
+        placeholder="Ex: Bosch" 
+      />
+    </div>
+
+    <div class="campo-grupo">
+      <label>Preço</label>
+      <input 
+        type="number" 
+        step="0.01" 
+        min="0"
+        max="999999.99"
+        [(ngModel)]="pecaForm.preco" 
+        placeholder="0.00" 
+      />
+    </div>
+
+    <div class="campo-grupo">
+      <label>Quantidade</label>
+      <input 
+        type="number" 
+        min="0"
+        max="999999"
+        [(ngModel)]="pecaForm.quantidade" 
+        placeholder="0" 
+      />
+    </div>
+
+    <div class="campo-grupo">
+      <label>Categoria</label>
+      <select [(ngModel)]="pecaForm.categoriaId">
+        <option [ngValue]="null">Selecione uma Categoria</option>
+        @for (c of categorias; track c.id) {
+          <option [value]="c.id">{{ c.nome }}</option>
+        }
+      </select>
+    </div>
+
+    <div class="campo-grupo">
+      <label>Fornecedor</label>
+      <select [(ngModel)]="pecaForm.fornecedorId">
+        <option [ngValue]="null">Selecione um Fornecedor</option>
+        @for (f of fornecedores; track f.id) {
+          <option [value]="f.id">{{ f.nome }}</option>
+        }
+      </select>
+    </div>
+  </div>
+
+  <button (click)="salvar()" class="btn-salvar">Salvar Peça</button>
+</section>
+
+<!-- LISTAGEM -->
+<section class="card-lista">
+  <h2>Peças em Estoque</h2>
+  <ul>
+    @for (p of pecasFiltradas; track p.id) {
+      <li class="item-linha">
+        <div class="item-info">
+          <h3>{{ p.nome }}</h3>
+          <p>Marca: {{ p.marca }} | Qtd: {{ p.quantidade }}</p>
+          <p class="detalhes-extra">
+            Categoria: {{ p.categoria?.nome || 'Sem categoria' }} | Fornecedor: {{ p.fornecedor?.nome || 'Sem fornecedor' }}
+          </p>
+        </div>
+        <div class="item-acoes">
+          <span class="preco-tag">{{ p.preco | currency:'BRL':'symbol':'1.2-2' }}</span>
+          <button class="btn-edit" (click)="editar(p)">Editar</button>
+          <button class="btn-del" (click)="deletar(p.id)">Excluir</button>
+        </div>
+      </li>
+    } @empty {
+      <p class="mensagem-vazia">Nenhuma peça encontrada.</p>
+    }
+  </ul>
+</section>

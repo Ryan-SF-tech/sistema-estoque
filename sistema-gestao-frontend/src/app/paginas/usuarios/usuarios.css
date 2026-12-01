@@ -1,0 +1,10 @@
+:host {
+  display: block;
+  width: 100%;
+}
+
+.nivel-perfil {
+  color: var(--primary);
+  font-weight: bold;
+  text-transform: uppercase;
+}

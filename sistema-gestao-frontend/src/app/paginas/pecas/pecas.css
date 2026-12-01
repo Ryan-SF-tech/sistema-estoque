@@ -1,0 +1,55 @@
+:host {
+  display: block;
+  width: 100%;
+}
+
+.card-busca {
+  margin-bottom: 25px;
+  padding: 20px 30px;
+  background-color: var(--bg-card);
+  border: 1px solid rgba(234, 88, 12, 0.2);
+  border-radius: 0px;
+  position: relative;
+}
+
+.card-busca::before {
+  content: '';
+  position: absolute;
+  top: -1px; left: -1px; width: 30px; height: 3px;
+  background-color: var(--primary);
+}
+
+.label-busca {
+  color: var(--accent);
+  font-size: 0.8rem;
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.input-busca {
+  margin-top: 8px;
+  width: 100%;
+  height: 42px;
+  padding: 0 12px;
+  background-color: var(--bg-main);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  color: var(--primary);
+  border-radius: 0px;
+  outline: none;
+  font-size: 0.95rem;
+  transition: all 0.2s;
+}
+
+.input-busca:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 8px rgba(234, 88, 12, 0.3);
+  color: #ffffff;
+}
+
+.item-info .detalhes-extra {
+  font-size: 0.8rem;
+  margin-top: 6px;
+  color: var(--primary);
+  text-transform: uppercase;
+}
