@@ -17,7 +17,11 @@ Projeto full stack com **API REST em Spring Boot** e **frontend em Angular**, au
 |---|---|
 | ![Balcão de vendas](docs/prints/03-vendas.jpg) | ![Ordens de serviço](docs/prints/04-ordens-servico.jpg) |
 
-![Relatórios gerenciais](docs/prints/05-relatorios.jpg)
+| Relatórios gerenciais | Ranking de peças mais vendidas |
+|---|---|
+| ![Relatórios gerenciais](docs/prints/05-relatorios.jpg) | ![Ranking de peças mais vendidas](docs/prints/06-ranking-mais-vendidas.jpg) |
+
+> Os dados exibidos nas telas são fictícios.
 
 ## Funcionalidades
 
