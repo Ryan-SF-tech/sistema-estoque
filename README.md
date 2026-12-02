@@ -1,5 +1,8 @@
 # Armazém: Sistema de Gestão de Estoque e Oficina
 
+[![CI](https://github.com/Ryan-SF-tech/sistema-estoque/actions/workflows/ci.yml/badge.svg)](https://github.com/Ryan-SF-tech/sistema-estoque/actions/workflows/ci.yml)
+[![Licença: MIT](https://img.shields.io/badge/licen%C3%A7a-MIT-blue.svg)](LICENSE)
+
 Sistema web completo para **autopeças e oficinas mecânicas**: controle de estoque de peças, balcão de vendas com baixa automática no estoque, ordens de serviço, cadastro de clientes e veículos, e relatórios gerenciais.
 
 Projeto full stack com **API REST em Spring Boot** e **frontend em Angular**, autenticação **JWT** com controle de acesso por perfil e ambiente completo em **Docker**.
@@ -136,3 +139,7 @@ O que é testado:
 | GET/POST/DELETE | `/usuarios` | Gestão de operadores | ADMIN |
 
 Todas as rotas, exceto o login, exigem o cabeçalho `Authorization: Bearer <token>`.
+
+## Licença
+
+Distribuído sob a licença MIT. Veja o arquivo [LICENSE](LICENSE).
