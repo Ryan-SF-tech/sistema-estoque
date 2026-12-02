@@ -4,17 +4,17 @@ Sistema web completo para **autopeças e oficinas mecânicas**: controle de esto
 
 Projeto full stack com **API REST em Spring Boot** e **frontend em Angular**, autenticação **JWT** com controle de acesso por perfil e ambiente completo em **Docker**.
 
-<!--
 ## Telas
 
-Coloque os prints em docs/prints/ e remova este comentário:
+| Login | Estoque de peças |
+|---|---|
+| ![Login](docs/prints/01-login.jpg) | ![Estoque de peças](docs/prints/02-pecas.jpg) |
 
-![Login](docs/prints/login.png)
-![Peças](docs/prints/pecas.png)
-![Balcão de vendas](docs/prints/vendas.png)
-![Ordens de serviço](docs/prints/os.png)
-![Relatórios](docs/prints/relatorios.png)
--->
+| Balcão de vendas | Ordens de serviço |
+|---|---|
+| ![Balcão de vendas](docs/prints/03-vendas.jpg) | ![Ordens de serviço](docs/prints/04-ordens-servico.jpg) |
+
+![Relatórios gerenciais](docs/prints/05-relatorios.jpg)
 
 ## Funcionalidades
 
